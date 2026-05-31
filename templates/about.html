@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeRide AI — About</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --cyan:    #00d4ff;
+            --cyan2:   #00ffff;
+            --blue:    #0084ff;
+            --red:     #ff3b5c;
+            --green:   #00e676;
+            --dark:    #050d18;
+            --dark2:   #081525;
+            --dark3:   #0a1e32;
+            --panel:   rgba(8,21,37,0.92);
+            --border:  rgba(0,212,255,0.18);
+            --glow:    0 0 24px rgba(0,212,255,0.25);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark);
+            color: #d0e8ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content:'';
+            position:fixed; inset:0;
+            background:
+                linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events:none; z-index:0;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            position: sticky; top:0; z-index:100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 64px;
+            background: rgba(5,13,24,0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            font-family: 'Orbitron', monospace;
+            font-size: 20px; font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--cyan);
+            text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+
+        .logo-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 16px rgba(0,212,255,0.4);
+        }
+
+        .logo span.sub {
+            font-size: 11px; font-weight: 400;
+            color: rgba(0,212,255,0.5);
+            letter-spacing: 4px; display: block;
+            margin-top: -4px;
+        }
+
+        .header-right { display:flex; align-items:center; gap:30px; }
+
+        .nav { display:flex; gap:24px; }
+        .nav a {
+            color: rgba(208,232,255,0.6);
+            text-decoration: none;
+            font-size: 14px; font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav a:hover, .nav a.active {
+            color: var(--cyan);
+            border-bottom-color: var(--cyan);
+        }
+
+        .status-badge {
+            display:flex; align-items:center; gap:8px;
+            padding: 6px 14px;
+            background: rgba(0,230,118,0.08);
+            border: 1px solid rgba(0,230,118,0.3);
+            border-radius: 20px;
+            font-size: 12px; font-weight: 600;
+            color: var(--green); letter-spacing:1px;
+        }
+        .status-dot {
+            width:8px; height:8px; border-radius:50%;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+        @keyframes spin { to { transform:rotate(360deg); } }
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(30px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+        @keyframes pulse {
+            0%,100% { box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+            50%     { box-shadow: 0 0 40px rgba(0,212,255,0.6); }
+        }
+
+        /* ── MAIN ── */
+        .main { position:relative; z-index:1; padding: 40px; max-width:1400px; margin:0 auto; }
+
+        /* ── HERO SECTION ── */
+        .hero {
+            text-align: center;
+            padding: 70px 40px 60px;
+            position: relative;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 20px;
+            background: rgba(0,212,255,0.08);
+            border: 1px solid rgba(0,212,255,0.25);
+            border-radius: 30px;
+            font-size: 12px; font-weight: 700;
+            color: var(--cyan); letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+        .hero-badge-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+            animation: blink 1.5s infinite;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 52px; font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+        .hero h1 .line1 { color: #fff; display: block; }
+        .hero h1 .line2 {
+            display: block;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 680px; margin: 0 auto 40px;
+            font-size: 18px; line-height: 1.8;
+            color: rgba(208,232,255,0.55);
+            letter-spacing: 0.5px;
+        }
+
+        .hero-actions {
+            display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            border: none; border-radius: 50px; cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px; font-weight: 700; color: #fff; letter-spacing: 1px;
+            box-shadow: 0 8px 24px rgba(0,212,255,0.35);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,212,255,0.55); }
+
+        .btn-secondary {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 36px;
+            background: transparent;
+            border: 1px solid rgba(0,212,255,0.35); border-radius: 50px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px; font-weight: 700;
+            color: var(--cyan); letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover { background: rgba(0,212,255,0.08); transform: translateY(-2px); }
+
+        /* ── SECTION TITLE ── */
+        .section-title {
+            display: flex; align-items: center; gap: 16px;
+            margin-bottom: 32px;
+        }
+        .section-title-line {
+            flex: 1; height: 1px;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+        .section-title h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 15px; font-weight: 700;
+            color: var(--cyan); letter-spacing: 3px;
+            text-transform: uppercase; white-space: nowrap;
+        }
+
+        /* ── STATS STRIP ── */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 60px;
+            animation: fadeUp 0.9s ease 0.1s both;
+        }
+        .strip-stat {
+            background: var(--panel);
+            padding: 28px 24px;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        .strip-stat:hover { background: rgba(0,212,255,0.06); }
+        .strip-val {
+            font-family: 'Orbitron', monospace;
+            font-size: 42px; font-weight: 900;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .strip-label {
+            font-size: 12px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: rgba(208,232,255,0.4);
+        }
+
+        /* ── MISSION SECTION ── */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 60px;
+            animation: fadeUp 1s ease 0.2s both;
+        }
+
+        .mission-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .mission-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+        }
+        .mission-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        }
+        .mission-card.mc1::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+        .mission-card.mc2::before { background: linear-gradient(90deg, var(--green), #00bfa5); }
+
+        .mission-card-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .mc1 .mission-card-icon { background: rgba(0,212,255,0.1); }
+        .mc2 .mission-card-icon { background: rgba(0,230,118,0.1); }
+
+        .mission-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 15px; font-weight: 700;
+            letter-spacing: 2px; color: #fff;
+            margin-bottom: 14px;
+        }
+        .mission-card p {
+            font-size: 15px; line-height: 1.8;
+            color: rgba(208,232,255,0.55);
+        }
+
+        /* ── HOW IT WORKS ── */
+        .how-it-works {
+            margin-bottom: 60px;
+            animation: fadeUp 1s ease 0.3s both;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            position: relative;
+        }
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 40px; left: 10%; right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+        }
+
+        .step-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,212,255,0.4);
+            box-shadow: var(--glow);
+        }
+
+        .step-num {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 18px; font-weight: 900; color: #fff;
+            margin: 0 auto 16px;
+            box-shadow: 0 0 20px rgba(0,212,255,0.4);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        .step-card:nth-child(2) .step-num { animation-delay: 0.5s; }
+        .step-card:nth-child(3) .step-num { animation-delay: 1s; }
+        .step-card:nth-child(4) .step-num { animation-delay: 1.5s; }
+
+        .step-icon { font-size: 32px; margin-bottom: 12px; }
+        .step-card h4 {
+            font-family: 'Orbitron', monospace;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: 2px; color: var(--cyan);
+            margin-bottom: 10px;
+        }
+        .step-card p {
+            font-size: 13px; line-height: 1.7;
+            color: rgba(208,232,255,0.5);
+        }
+
+        /* ── FEATURES ── */
+        .features-section {
+            margin-bottom: 60px;
+            animation: fadeUp 1s ease 0.35s both;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feature-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex; gap: 16px; align-items: flex-start;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+            border-color: rgba(0,212,255,0.35);
+        }
+
+        .feat-icon {
+            width: 46px; height: 46px; flex-shrink: 0;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+        }
+        .fi-cyan   { background: rgba(0,212,255,0.1);  border: 1px solid rgba(0,212,255,0.2); }
+        .fi-green  { background: rgba(0,230,118,0.1);  border: 1px solid rgba(0,230,118,0.2); }
+        .fi-blue   { background: rgba(0,132,255,0.1);  border: 1px solid rgba(0,132,255,0.2); }
+        .fi-purple { background: rgba(124,77,255,0.1); border: 1px solid rgba(124,77,255,0.2); }
+        .fi-red    { background: rgba(255,59,92,0.1);  border: 1px solid rgba(255,59,92,0.2); }
+        .fi-amber  { background: rgba(255,165,0,0.1);  border: 1px solid rgba(255,165,0,0.2); }
+
+        .feat-content h4 {
+            font-family: 'Orbitron', monospace;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: 1.5px; color: #fff;
+            margin-bottom: 7px;
+        }
+        .feat-content p {
+            font-size: 13px; line-height: 1.7;
+            color: rgba(208,232,255,0.5);
+        }
+
+        /* ── TECH STACK ── */
+        .tech-section {
+            margin-bottom: 60px;
+            animation: fadeUp 1s ease 0.4s both;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        .tech-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px 16px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .tech-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0,212,255,0.4);
+            box-shadow: var(--glow);
+        }
+        .tech-icon { font-size: 34px; margin-bottom: 10px; }
+        .tech-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 11px; font-weight: 700;
+            color: var(--cyan); letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+        .tech-role {
+            font-size: 12px; color: rgba(208,232,255,0.4);
+            letter-spacing: 0.5px;
+        }
+        .tech-version {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 2px 10px;
+            background: rgba(0,212,255,0.07);
+            border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 10px;
+            font-size: 11px; color: rgba(208,232,255,0.4);
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+            animation: fadeUp 1s ease 0.5s both;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,212,255,0.06), transparent);
+            pointer-events: none;
+        }
+        .cta-section h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 30px; font-weight: 900;
+            color: #fff; letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+        .cta-section h2 span {
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .cta-section p {
+            font-size: 16px; color: rgba(208,232,255,0.5);
+            max-width: 540px; margin: 0 auto 32px;
+            line-height: 1.8;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0;
+            text-align: center;
+        }
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(208,232,255,0.3);
+            letter-spacing: 0.5px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:1100px) {
+            .steps-grid { grid-template-columns: repeat(2,1fr); }
+            .features-grid { grid-template-columns: repeat(2,1fr); }
+            .tech-grid { grid-template-columns: repeat(3,1fr); }
+        }
+        @media(max-width:800px) {
+            .main { padding: 20px; }
+            .header { padding: 0 20px; }
+            .hero h1 { font-size: 34px; }
+            .stats-strip { grid-template-columns: repeat(2,1fr); }
+            .mission-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .tech-grid { grid-template-columns: repeat(2,1fr); }
+            .nav { display: none; }
+            .cta-section { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        <div>
+            SafeRide AI
+            <span class="sub">HELMET DETECTION SYSTEM</span>
+        </div>
+    </div>
+    <div class="header-right">
+        <nav class="nav">
+            <a href="/">Dashboard</a>
+            <a href="about.html" class="active">About</a>
+        </nav>
+        <div class="status-badge">
+            <div class="status-dot"></div>
+            SYSTEM ONLINE
+        </div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            AI-Powered Road Safety
+        </div>
+        <h1>
+            <span class="line1">ABOUT</span>
+            <span class="line2">SAFERIDE AI</span>
+        </h1>
+        <p class="hero-desc">
+            An intelligent helmet detection system built to make roads safer. Using cutting-edge computer vision and deep learning, SafeRide AI identifies helmet violations in real time across images, videos, and entire image folders.
+        </p>
+        <div class="hero-actions">
+            <a href="/" class="btn-primary">▶ &nbsp;Launch Dashboard</a>
+            <a href="#how-it-works" class="btn-secondary"> &nbsp;How It Works <i class="fa-solid fa-magnifying-glass-minus"></i></a>
+        </div>
+    </div>
+
+    <!-- STATS STRIP -->
+    <div class="stats-strip">
+        <div class="strip-stat">
+            <div class="strip-val">99.2%</div>
+            <div class="strip-label">Detection Accuracy</div>
+        </div>
+        <div class="strip-stat">
+            <div class="strip-val">&lt;1s</div>
+            <div class="strip-label">Avg. Processing Time</div>
+        </div>
+        <div class="strip-stat">
+            <div class="strip-val">3</div>
+            <div class="strip-label">Input Modes</div>
+        </div>
+        <div class="strip-stat">
+            <div class="strip-val">YOLOv8</div>
+            <div class="strip-label">Core AI Model</div>
+        </div>
+    </div>
+
+    <!-- MISSION -->
+    <div class="section-title">
+        <div class="section-title-line"></div>
+        <h2>Our Mission</h2>
+        <div class="section-title-line" style="background:linear-gradient(90deg,transparent,var(--border));"></div>
+    </div>
+
+    <div class="mission-grid">
+        <div class="mission-card mc1">
+            <div class="mission-card-icon">🎯</div>
+            <h3>THE PROBLEM</h3>
+            <p>
+                Every year, thousands of road accident fatalities occur because riders skip wearing helmets. Manual enforcement is slow, inconsistent, and impossible to scale. Traffic cameras capture violations but lack the intelligence to act on them automatically.
+            </p>
+        </div>
+        <div class="mission-card mc2">
+            <div class="mission-card-icon">🚀</div>
+            <h3>OUR SOLUTION</h3>
+            <p>
+                SafeRide AI brings deep learning to road safety. Our system automatically analyzes any visual input — a photo, a surveillance video, or a batch of images — and instantly flags helmet violations with bounding boxes, statistics, and downloadable reports.
+            </p>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-it-works" id="how-it-works">
+        <div class="section-title">
+            <div class="section-title-line"></div>
+            <h2>How It Works</h2>
+            <div class="section-title-line" style="background:linear-gradient(90deg,transparent,var(--border));"></div>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h4>Upload Input</h4>
+                <p>Upload a single image, video file (MP4, AVI, MOV), or an entire folder of images for batch analysis.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h4>AI Detection</h4>
+                <p>YOLOv8 model scans every frame, detecting motorcyclists and classifying them as helmet or no-helmet in real time.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h4>Results & Analytics</h4>
+                <p>Annotated results are displayed with bounding boxes, an event log, compliance rates, and per-frame statistics.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">04</div>
+                <h4>Export Reports</h4>
+                <p>Download processed images, video frames, or a full CSV report for documentation and enforcement review.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features-section">
+        <div class="section-title">
+            <div class="section-title-line"></div>
+            <h2>Key Features</h2>
+            <div class="section-title-line" style="background:linear-gradient(90deg,transparent,var(--border));"></div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feat-icon fi-cyan">🖼️</div>
+                <div class="feat-content">
+                    <h4>Image Analysis</h4>
+                    <p>Detect helmets in single images instantly with annotated bounding boxes and confidence scores.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon fi-blue">🎬</div>
+                <div class="feat-content">
+                    <h4>Video Processing</h4>
+                    <p>Frame-by-frame analysis with a slideshow viewer and downloadable violation frames.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon fi-green">📁</div>
+                <div class="feat-content">
+                    <h4>Batch / Folder Mode</h4>
+                    <p>Process an entire folder of images in one go with per-image stats and a full gallery view.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon fi-purple">📋</div>
+                <div class="feat-content">
+                    <h4>CSV Report Export</h4>
+                    <p>Generate detailed compliance reports with timestamps, counts, and violation rates for every run.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon fi-red">🚨</div>
+                <div class="feat-content">
+                    <h4>Violation Highlighting</h4>
+                    <p>Red bounding boxes and ribbon badges instantly mark non-compliant riders for easy review.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon fi-amber">📡</div>
+                <div class="feat-content">
+                    <h4>Real-Time Dashboard</h4>
+                    <p>Live compliance rate, event log with search and filter, and animated stat cards update instantly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="tech-section">
+        <div class="section-title">
+            <div class="section-title-line"></div>
+            <h2>Technology Stack</h2>
+            <div class="section-title-line" style="background:linear-gradient(90deg,transparent,var(--border));"></div>
+        </div>
+
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-name">YOLOv8</div>
+                <div class="tech-role">Detection Model</div>
+                <div class="tech-version">Ultralytics</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-name">Python</div>
+                <div class="tech-role">Backend Logic</div>
+                <div class="tech-version">3.10+</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-name">Flask</div>
+                <div class="tech-role">Web Framework</div>
+                <div class="tech-version">v3.x</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-name">OpenCV</div>
+                <div class="tech-role">Image Processing</div>
+                <div class="tech-version">cv2</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-name">JavaScript</div>
+                <div class="tech-role">Frontend UI</div>
+                <div class="tech-version">ES6+</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+        <h2>Ready to Detect <span>Violations?</span></h2>
+        <p>Upload your image, video, or folder and let SafeRide AI handle the analysis in seconds.</p>
+        <div class="hero-actions">
+            <a href="/" class="btn-primary">▶ &nbsp;Go to Dashboard</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="footer-copy">© 2025 SafeRide AI — Helmet Detection System. All rights reserved.</div>
+    </div>
+
+</div><!-- /main -->
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeRide AI — Helmet Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        <div>
+            SafeRide AI
+            <span class="sub">HELMET DETECTION SYSTEM</span>
+        </div>
+    </div>
+    <div class="header-right">
+        <nav class="nav">
+            <a href="#" class="active">Dashboard</a>
+            <a href="/about">About</a>
+        </nav>
+        <div class="status-badge">
+            <div class="status-dot"></div>
+            SYSTEM ONLINE
+        </div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="page-title">
+        <h1>AI-Powered <span>Helmet Detection</span></h1>
+        <p>Upload image, video or an entire folder for real-time safety compliance analysis</p>
+    </div>
+
+    <!-- UPLOAD ZONE -->
+    <div id="uploadArea">
+        <div class="upload-orbit">
+            <div class="upload-orbit-ring"></div>
+            <div class="upload-orbit-ring"></div>
+            <div class="upload-center">☁️</div>
+        </div>
+        <h2>DRAG & DROP FILE HERE</h2>
+        <p>or choose an option below</p>
+        <div class="format-tags">
+            <span class="fmt">MP4</span>
+            <span class="fmt">AVI</span>
+            <span class="fmt">MOV</span>
+            <span class="fmt">JPG</span>
+            <span class="fmt">PNG</span>
+            <span class="fmt fmt-folder">📁 FOLDER</span>
+        </div>
+        <p style="margin-top:14px; font-size:13px; color:rgba(208,232,255,0.4);">Maximum file size: 500 MB</p>
+
+        <!-- Upload buttons row -->
+        <div class="upload-btn-row">
+            <button class="browse-btn" onclick="event.stopPropagation(); fileInput.click()">
+                </i> Browse File<i class="fa-regular fa-file"></i>
+            </button>
+            <button class="browse-btn folder-btn" onclick="event.stopPropagation(); folderInput.click()">
+                 Browse Folder <i class="fa-regular fa-folder"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hidden inputs -->
+    <input type="file" id="fileInput" accept="image/*,video/*">
+    <input type="file" id="folderInput" webkitdirectory mozdirectory multiple accept="image/*">
+
+    <!-- PREVIEW -->
+    <div id="previewSection">
+        <div class="preview-header">
+            <h3>📂 FILE PREVIEW</h3>
+            <div class="file-badge" id="fileBadge">📄 No file</div>
+        </div>
+        <div class="preview-box">
+            <img id="previewImg" src="" alt="Preview">
+            <video id="previewVideo" controls></video>
+            <!-- Folder preview grid -->
+            <div id="folderPreviewGrid" class="folder-preview-grid" style="display:none;"></div>
+        </div>
+        <div class="action-bar">
+            <button class="analyze-btn" onclick="runAnalysis()">
+                ▶ &nbsp;Run AI Analysis
+            </button>
+            <button class="cancel-btn" onclick="resetPage()">✕ Cancel</button>
+        </div>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loading">
+        <div class="loading-inner">
+            <div class="loading-ring">
+                <div class="loading-ring-el"></div>
+                <div class="loading-ring-el"></div>
+                <div class="loading-ring-el"></div>
+                <div class="loading-icon">🪖</div>
+            </div>
+            <h3 id="loadingTitle">ANALYZING WITH AI</h3>
+            <p id="loadingMsg">Processing — please wait</p>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="resultsSection">
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card total">
+                <div class="stat-icon">🏍️</div>
+                <div class="stat-val" id="totalCount">0</div>
+                <div class="stat-label">Total Detected</div>
+            </div>
+            <div class="stat-card helmet">
+                <div class="stat-icon">✅</div>
+                <div class="stat-val" id="withHelmet">0</div>
+                <div class="stat-label">With Helmet</div>
+            </div>
+            <div class="stat-card violation">
+                <div class="stat-icon">❌</div>
+                <div class="stat-val" id="withoutHelmet">0</div>
+                <div class="stat-label">Violations</div>
+            </div>
+            <div class="stat-card rate">
+                <div class="stat-icon">📊</div>
+                <div class="stat-val" id="complianceRate">0%</div>
+                <div class="stat-label">Compliance Rate</div>
+                <div class="compliance-bar">
+                    <div class="compliance-fill" id="complianceFill" style="width:0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT LAYOUT -->
+        <div class="result-layout">
+
+            <!-- Left panel -->
+            <div class="video-panel" id="mainPanel">
+                <div class="video-panel-header">
+                    <h3 id="resultPanelTitle">📸 IMAGE ANALYSIS</h3>
+                    <div class="panel-badges">
+                        <span class="pbadge live">● PROCESSED</span>
+                        <span class="pbadge ai">AI DETECTED</span>
+                    </div>
+                </div>
+
+                <!-- Image result -->
+                <div class="video-wrap" id="imageWrap">
+                    <img id="resultImg" src="" alt="Result">
+                </div>
+
+                <!-- Frame Analysis Panel (video) -->
+                <div id="frameAnalysisPanel" style="display:none;">
+                    <div class="slideshow-container" id="slideshowView">
+                        <button class="slideshow-nav prev" onclick="prevSlide()">❮</button>
+                        <div class="slideshow-content">
+                            <img id="slideshowImg" class="slideshow-img" alt="Detected Frame">
+                            <div class="slideshow-info" id="slideshowInfo"></div>
+                        </div>
+                        <button class="slideshow-nav next" onclick="nextSlide()">❯</button>
+                    </div>
+                    <div class="slideshow-controls-bar">
+                        <button class="sc-btn" onclick="toggleAutoPlay()" id="autoPlayBtn">⏸ Pause</button>
+                        <div class="sc-progress">
+                            <span id="scCurrent">1</span> / <span id="scTotal">0</span>
+                        </div>
+                        <button class="sc-btn" onclick="toggleViewMode()" id="toggleViewBtn">🖼️ Gallery View</button>
+                    </div>
+                </div>
+
+                <!-- Folder first-image preview panel -->
+                <div id="folderFirstPanel" style="display:none;">
+                    <div class="folder-first-wrap">
+                        <img id="folderFirstImg" src="" alt="First Result">
+                        <div class="folder-first-info" id="folderFirstInfo"></div>
+                    </div>
+                </div>
+
+                <!-- Toggle row (image only) -->
+                <div class="toggle-row" id="toggleRow">
+                    <span class="toggle-label">Show AI Detections</span>
+                    <label class="toggle">
+                        <input type="checkbox" checked onchange="toggleDetections(this)">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+
+                <!-- Analytics mini -->
+                <div class="sidebar-panel">
+                    <div class="sidebar-header">
+                        <h3>ANALYTICS SUMMARY</h3>
+                    </div>
+                    <div class="analytics-mini">
+                        <div class="mini-stat s1">
+                            <div class="mv" id="miniTotal">0</div>
+                            <div class="ml">Total</div>
+                        </div>
+                        <div class="mini-stat s2">
+                            <div class="mv" id="miniHelmet">0</div>
+                            <div class="ml">Safe ✓</div>
+                        </div>
+                        <div class="mini-stat s3">
+                            <div class="mv" id="miniViol">0</div>
+                            <div class="ml">Violat.</div>
+                        </div>
+                        <div class="mini-stat s4">
+                            <div class="mv" id="miniRate">0%</div>
+                            <div class="ml">Comply</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event log -->
+                <div class="sidebar-panel" style="flex:1;">
+                    <div class="sidebar-header">
+                        <h3>📋 EVENT LOG</h3>
+                        <div class="event-search">
+                            🔍
+                            <input type="text" placeholder="Search..." id="eventSearch" oninput="filterEvents(this.value)">
+                        </div>
+                    </div>
+                    <div class="event-list" id="eventList">
+                        <div class="event-empty">No events yet</div>
+                    </div>
+                    <div class="filters-row">
+                        <select class="filter-select" onchange="filterByType(this.value)">
+                            <option value="all">All Events</option>
+                            <option value="h">Helmet ✅</option>
+                            <option value="v">Violation ❌</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Downloads -->
+                <div class="sidebar-panel">
+                    <div class="sidebar-header">
+                        <h3>EXPORT RESULTS</h3>
+                    </div>
+                    <div class="download-area">
+                        <button class="dl-btn primary" id="dlImgBtn" onclick="downloadResult()" style="display:none;">
+                            ⬇ Download Result Image
+                        </button>
+                        <button class="dl-btn primary" id="dlFramesBtn" onclick="downloadAllFrames()" style="display:none;">
+                            ⬇ Download All Frames
+                        </button>
+                        <button class="dl-btn primary" id="dlFolderBtn" onclick="downloadFolderResults()" style="display:none;">
+                            ⬇ Download All Results
+                        </button>
+                        <button class="dl-btn secondary" onclick="downloadCSV()">
+                            📄 Download Report (CSV)
+                        </button>
+                    </div>
+                </div>
+
+            </div><!-- /sidebar -->
+        </div><!-- /result-layout -->
+
+        <!-- GALLERY SECTION -->
+        <div id="gallerySection" style="display:none; margin-top:32px;">
+            <div class="gallery-header">
+                <h3 id="galleryTitle">🎞️ ALL DETECTION FRAMES</h3>
+                <div class="gallery-controls">
+                    <span class="gallery-count-badge" id="galleryCountBadge">0 frames</span>
+                </div>
+            </div>
+            <div id="galleryView" class="frames-gallery"></div>
+        </div>
+
+        <div class="bottom-bar">
+            <button class="reset-btn" onclick="resetPage()">🔄 Analyze Another File</button>
+        </div>
+
+    </div><!-- /resultsSection -->
+
+</div><!-- /main -->
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" style="display:none;" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+        <button class="close-lightbox" onclick="closeLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt="Frame">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
